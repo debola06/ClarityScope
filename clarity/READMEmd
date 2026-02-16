@@ -1,0 +1,118 @@
+# ClarityScope 
+
+> Decentralized analytics platform for Stacks smart contracts
+
+ClarityScope provides on-chain analytics tracking for Stacks smart contracts, enabling developers to monitor contract usage, track events, and gain insights into user behavior—all while maintaining decentralization and data ownership.
+
+## Features
+
+- **Contract Registration**: Register any Stacks contract for analytics tracking
+- **Event Tracking**: Log custom events with metadata
+- **Metrics Dashboard**: Track transactions, unique users, and activity patterns
+- **User Analytics**: Monitor individual user interactions per contract
+- **Decentralized**: All data stored on-chain, no centralized servers
+- **Permission-based**: Contract owners control activation status
+
+## Smart Contract Functions
+
+### Read-Only Functions
+
+- `get-contract-info(contract)` - Get registration details
+- `get-contract-metrics(contract)` - Get usage metrics
+- `get-event(contract, event-id)` - Retrieve specific event
+- `get-user-interactions(user, contract)` - Get user's interaction history
+- `is-contract-registered(contract)` - Check registration status
+
+### Public Functions
+
+- `register-contract(contract, name)` - Register a contract for tracking
+- `track-event(contract, event-name, data)` - Log an analytics event
+- `deactivate-contract(contract)` - Pause tracking (owner only)
+- `activate-contract(contract)` - Resume tracking (owner only)
+- `set-platform-fee(new-fee)` - Update platform fee (admin only)
+
+## Installation
+
+### Prerequisites
+
+- [Clarinet](https://github.com/hirosystems/clarinet) installed
+- Node.js 16+ (for SDK integration)
+
+### Setup
+```bash
+# Clone the repository
+git clone https://github.com/debola06/ClarityScope.git
+cd clarity-scope
+
+# Initialize Clarinet project
+clarinet integrate
+
+# Check contract syntax
+clarinet check
+
+# Run tests
+clarinet test
+```
+
+## Usage
+
+### Registering Your Contract
+```clarity
+(contract-call? .clarity-scope register-contract 
+    'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.my-dapp
+    "My DApp v1.0")
+```
+
+### Tracking Events
+```clarity
+(contract-call? .clarity-scope track-event 
+    'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.my-dapp
+    "user-swap"
+    "amount:1000,token:STX")
+```
+
+### Querying Metrics
+```clarity
+(contract-call? .clarity-scope get-contract-metrics 
+    'ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.my-dapp)
+```
+
+## Deployment
+
+### Testnet
+```bash
+clarinet deployments generate --testnet
+clarinet deployments apply -p deployments/default.testnet-plan.yaml
+```
+
+### Mainnet
+```bash
+clarinet deployments generate --mainnet
+clarinet deployments apply -p deployments/default.mainnet-plan.yaml
+```
+
+## Architecture
+```
+ClarityScope Contract
+│
+├── registered-contracts (map)
+│   └── Stores contract metadata and status
+│
+├── contract-events (map)
+│   └── Stores all tracked events
+│
+├── contract-metrics (map)
+│   └── Aggregated usage statistics
+│
+└── user-interactions (map)
+    └── Individual user activity tracking
+```
+
+## Roadmap
+
+- [ ] Event querying SDK
+- [ ] Dashboard UI for visualization
+- [ ] Advanced filtering and search
+- [ ] CSV/JSON export functionality
+- [ ] Integration with popular Stacks wallets
+- [ ] Real-time event subscriptions
